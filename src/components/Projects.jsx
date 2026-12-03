@@ -1,40 +1,22 @@
 import React from 'react'
 import { content } from '../data/content'
-import Reveal from './Reveal'
-import { ArrowRightIcon } from './Icons'
-
-const emojis = ['🧠', '🧊', '📡', '📁', '🔖', '🕵️']
+import SectionTitle from './SectionTitle'
+import SketchIcon from './SketchIcon'
 
 function Projects() {
   return (
-    <Reveal
-      as="section"
-      id="projects"
-      className="py-16 px-6"
-      style={{ background: 'linear-gradient(120deg, #faf4e8 0%, #f8f0ea 100%)' }}
-    >
-      <h2 className="text-3xl font-bold mb-6 text-center">Academic Projects</h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        {content.projects.map((proj, idx) => (
-          <a
-            key={idx}
-            href={proj.link || '#'}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-card group p-6 border rounded-xl bg-white shadow"
-          >
-            <div className="text-3xl mb-3">{emojis[idx % emojis.length]}</div>
-            <h3 className="text-xl font-semibold">{proj.name}</h3>
-            {proj.link && (
-              <p className="mt-3 flex items-center gap-1 text-blue-600 font-medium">
-                View Project
-                <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </p>
-            )}
+    <section id="projects" className="block">
+      <SectionTitle number="02">Academic projects</SectionTitle>
+      <div className="proj-grid">
+        {content.projects.map((proj) => (
+          <a key={proj.name} href={proj.link} target="_blank" rel="noopener noreferrer" className="proj">
+            <span className="check" aria-hidden="true">✓</span>
+            <SketchIcon name={proj.icon} size={30} />
+            <span className="proj-name">{proj.name}</span>
           </a>
         ))}
       </div>
-    </Reveal>
+    </section>
   )
 }
 
