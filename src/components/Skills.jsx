@@ -1,34 +1,25 @@
 import React from 'react'
 import { content } from '../data/content'
-import Reveal from './Reveal'
-
-function TagGroup({ items }) {
-  return (
-    <div className="flex flex-wrap justify-center gap-3">
-      {items.map((item, idx) => (
-        <span key={idx} className="tag">
-          {item}
-        </span>
-      ))}
-    </div>
-  )
-}
+import SectionTitle from './SectionTitle'
+import Education from './Education'
 
 function Skills() {
   return (
-    <Reveal
-      as="section"
-      id="skills"
-      className="py-16 px-6 text-center rounded-2xl"
-      style={{ background: 'linear-gradient(120deg, #e0f7fa 0%, #f1f8e9 100%)' }}
-    >
-      <h2 className="text-3xl font-bold mb-6">Skills</h2>
-      <TagGroup items={content.skills} />
-      <h3 className="text-3xl font-bold mt-10 mb-6">Programming Languages</h3>
-      <TagGroup items={content.programminglanguages} />
-      <h3 className="text-2xl font-semibold mt-10 mb-4">Languages</h3>
-      <TagGroup items={content.languages} />
-    </Reveal>
+    <section id="skills" className="block">
+      <SectionTitle number="03">Skills &amp; education</SectionTitle>
+      <div className="cards">
+        <div className="card">
+          <div className="card-label">FOCUS</div>
+          <p className="card-text">{content.skills.join(', ')}</p>
+        </div>
+        <div className="card">
+          <div className="card-label">LANGUAGES</div>
+          <p className="card-text">{content.programminglanguages.join(', ')}</p>
+          <p className="card-text muted">Speaks {content.languages.join(', ')}</p>
+        </div>
+        <Education />
+      </div>
+    </section>
   )
 }
 

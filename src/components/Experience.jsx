@@ -1,35 +1,36 @@
 import React from 'react'
 import { content } from '../data/content'
-import Reveal from './Reveal'
+import SectionTitle from './SectionTitle'
+import SketchIcon from './SketchIcon'
+
+// One row per role, newest first; a company with two roles gets two rows.
+const rows = content.experience.flatMap((job) => job.roles.map((role) => ({ company: job.company, ...role })))
 
 function Experience() {
   return (
-    <Reveal
-      as="section"
-      id="experience"
-      className="py-16 px-6"
-      style={{ background: 'linear-gradient(120deg, #fdfcfc 0%, #f7dbe4 100%)' }}
-    >
-      <h2 className="text-3xl font-bold mb-6 text-center">Experience</h2>
-      <div className="max-w-3xl mx-auto space-y-8">
-        {content.experience.map((job, idx) => (
-          <div key={idx} className="bg-white p-6 rounded-lg shadow border experience-card">
-            <h3 className="text-2xl font-semibold">{job.company}</h3>
-            <div className="space-y-4 mt-4">
-              {job.roles.map((role, rIdx) => (
-                <div key={rIdx} className="relative pl-6">
-                  <span className="timeline-dot absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-indigo-500" />
-                  <p className="font-bold">
-                    {role.title} <span className="text-gray-500 font-normal">({role.period})</span>
-                  </p>
-                  <p className="text-gray-600">{role.description}</p>
-                </div>
-              ))}
+    <section id="experience" className="block">
+      <SectionTitle number="01">Experience</SectionTitle>
+      <div className="exp-table">
+        <span className="tape tape-top" aria-hidden="true" />
+        <span className="tape tape-bottom" aria-hidden="true" />
+        {rows.map((row) => (
+          <div key={`${row.company}-${row.title}`} className="exp-row">
+            <span className="period">{row.period.replace('Present', 'now')}</span>
+            <div>
+              <div className="role-line">
+                <SketchIcon name={row.icon} size={26} />
+                <span>{row.company}</span>
+                <span className="role-title">
+                  <span className="sep">·</span>
+                  {row.title}
+                </span>
+              </div>
+              <p className="desc">{row.description}.</p>
             </div>
           </div>
         ))}
       </div>
-    </Reveal>
+    </section>
   )
 }
 
